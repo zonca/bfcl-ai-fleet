@@ -45,3 +45,31 @@ not improve with concurrency).
 `multi_turn_long_context` tool results are ~21K tokens by themselves, so a subset of
 that category cannot fit. Those entries fail as deployed and are reported as a
 finding, not worked around.
+
+## 2026-12-14 (later) — background-run mechanism fixed; analysis prepared
+
+- The first launch (detached with `setsid nohup` from a tool shell) was killed
+  after ~7 minutes together with the 21:00 scheduler: the processes escaped the
+  shell's process group but not its cgroup, and the cleanup reaped them (no OOM,
+  no reboot, no crash in the log, result files intact). Relaunched both under
+  the systemd user manager (`systemd-run --user --unit=bfcl-macmini` and
+  `bfcl-nrp-overnight`, wrapped in `systemd-inhibit` against system suspend) —
+  the same pattern this machine already uses for its long-running services. The
+  Mac mini run was also restructured to per-family order (non_live -> live ->
+  multi_turn -> memory) with an evaluation after each family.
+- Official aggregation replicated exactly from the harness source
+  (`eval_checker/eval_runner_helper.py`): overall = 10% non-live + 10% live
+  (entry-weighted) + 10% irrelevance + 30% multi-turn + 40% agentic. Validated
+  against all 109 published models: max deviation 0.006 pct-points.
+- Two consequences:
+  - the harness's own "Overall Acc" for our runs would count the missing
+    web_search as ZERO inside the 40% agentic family, deflating our models by
+    roughly 10 points — it must not be used;
+  - the like-for-like metric is the CORE overall (agentic = memory only),
+    computed identically for our models and the official ones by
+    `scripts/analyze_results.py`. For reference: Claude-Opus-4.5 goes from
+    77.47% published to 75.33% core, GPT-5.2 from 55.87% to 49.93%, GLM-4.6
+    from 72.38% to 68.02%.
+- Official snapshot CSVs (overall + the 4 per-family files) pinned in
+  `results/official_snapshot_2026-04-12/`.
+
