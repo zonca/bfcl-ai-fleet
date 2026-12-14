@@ -1,0 +1,125 @@
+diff --git a/berkeley-function-call-leaderboard/bfcl_eval/constants/model_config.py b/berkeley-function-call-leaderboard/bfcl_eval/constants/model_config.py
+index b1621ec..c5eab8a 100644
+--- a/berkeley-function-call-leaderboard/bfcl_eval/constants/model_config.py
++++ b/berkeley-function-call-leaderboard/bfcl_eval/constants/model_config.py
+@@ -20,6 +20,11 @@ from bfcl_eval.model_handler.api_inference.nemotron import NemotronHandler
+ from bfcl_eval.model_handler.api_inference.nova import NovaHandler
+ from bfcl_eval.model_handler.api_inference.novita import NovitaHandler
+ from bfcl_eval.model_handler.api_inference.nvidia import NvidiaHandler
++from bfcl_eval.model_handler.api_inference.nrp import NRPHandler
++from bfcl_eval.model_handler.api_inference.ollama_fc import (
++    OllamaHandler,
++    OllamaNoThinkHandler,
++)
+ from bfcl_eval.model_handler.api_inference.openai_completion import (
+     OpenAICompletionsHandler,
+ )
+@@ -2039,6 +2044,92 @@ local_inference_model_map = {
+         is_fc_model=True,
+         underscore_to_dot=False,
+     ),
++    # Custom fleet entries (github.com/zonca/bfcl-ai-fleet):
++    # NRP community LLM gateway + Mac mini Ollama, native function calling.
++    "nrp-deepseek-v4-flash-FC": ModelConfig(
++        model_name="deepseek-v4-flash",
++        display_name="DeepSeek-V4-Flash (FC) (NRP gateway)",
++        url="https://nrp.ai/documentation/userdocs/ai/llm-managed/models/",
++        org="DeepSeek",
++        license="MIT",
++        model_handler=NRPHandler,
++        input_price=None,
++        output_price=None,
++        is_fc_model=True,
++        underscore_to_dot=True,
++    ),
++    "nrp-glm-5-FC": ModelConfig(
++        model_name="glm-5",
++        display_name="GLM-5 (FC) (NRP gateway)",
++        url="https://nrp.ai/documentation/userdocs/ai/llm-managed/models/",
++        org="Zhipu AI",
++        license="MIT",
++        model_handler=NRPHandler,
++        input_price=None,
++        output_price=None,
++        is_fc_model=True,
++        underscore_to_dot=True,
++    ),
++    "nrp-qwen3-FC": ModelConfig(
++        model_name="qwen3",
++        display_name="Qwen3.8-Flash-Next (FC) (NRP gateway)",
++        url="https://nrp.ai/documentation/userdocs/ai/llm-managed/models/",
++        org="Alibaba Qwen",
++        license="apache-2.0",
++        model_handler=NRPHandler,
++        input_price=None,
++        output_price=None,
++        is_fc_model=True,
++        underscore_to_dot=True,
++    ),
++    "nrp-qwen3-small-FC": ModelConfig(
++        model_name="qwen3-small",
++        display_name="Qwen3.8-27B (FC) (NRP gateway)",
++        url="https://nrp.ai/documentation/userdocs/ai/llm-managed/models/",
++        org="Alibaba Qwen",
++        license="apache-2.0",
++        model_handler=NRPHandler,
++        input_price=None,
++        output_price=None,
++        is_fc_model=True,
++        underscore_to_dot=True,
++    ),
++    "nrp-qwen4-35b-a3b-FC": ModelConfig(
++        model_name="qwen4-35b-a3b",
++        display_name="Qwen4-35B-A3B (FC) (NRP gateway)",
++        url="https://nrp.ai/documentation/userdocs/ai/llm-managed/models/",
++        org="Alibaba Qwen",
++        license="apache-2.0",
++        model_handler=NRPHandler,
++        input_price=None,
++        output_price=None,
++        is_fc_model=True,
++        underscore_to_dot=True,
++    ),
++    "macmini-qwen4-35b-a3b-nvfp4-FC": ModelConfig(
++        model_name="qwen4:35b-a3b-nvfp4",
++        display_name="Qwen4-35B-A3B-nvfp4 thinking-on (FC) (Mac mini Ollama)",
++        url="https://ollama.com",
++        org="Alibaba Qwen",
++        license="apache-2.0",
++        model_handler=OllamaHandler,
++        input_price=None,
++        output_price=None,
++        is_fc_model=True,
++        underscore_to_dot=True,
++    ),
++    "macmini-qwen4-35b-a3b-nvfp4-nothink-FC": ModelConfig(
++        model_name="qwen4:35b-a3b-nvfp4",
++        display_name="Qwen4-35B-A3B-nvfp4 thinking-off (FC) (Mac mini Ollama)",
++        url="https://ollama.com",
++        org="Alibaba Qwen",
++        license="apache-2.0",
++        model_handler=OllamaNoThinkHandler,
++        input_price=None,
++        output_price=None,
++        is_fc_model=True,
++        underscore_to_dot=True,
++    ),
+ }
+ 
+ # Inference through third-party inference platforms for open-source models
+diff --git a/berkeley-function-call-leaderboard/bfcl_eval/constants/supported_models.py b/berkeley-function-call-leaderboard/bfcl_eval/constants/supported_models.py
+index 177caf2..00b8acc 100644
+--- a/berkeley-function-call-leaderboard/bfcl_eval/constants/supported_models.py
++++ b/berkeley-function-call-leaderboard/bfcl_eval/constants/supported_models.py
+@@ -181,4 +181,11 @@ SUPPORTED_MODELS = [
+     "qwen/qwq-32b-novita",
+     "qwen3-4b-think-FC",
+     "qwen3-4b-nothink-FC",
++    "nrp-deepseek-v4-flash-FC",
++    "nrp-glm-5-FC",
++    "nrp-qwen3-FC",
++    "nrp-qwen3-small-FC",
++    "nrp-qwen4-35b-a3b-FC",
++    "macmini-qwen4-35b-a3b-nvfp4-FC",
++    "macmini-qwen4-35b-a3b-nvfp4-nothink-FC",
+ ]

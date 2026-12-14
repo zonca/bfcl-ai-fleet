@@ -32,8 +32,9 @@ isolates the thinking mode.
   3 memory.
 - Models run as deployed (default thinking configuration), matching how coding agents
   actually use them.
-- Generation through the official `bfcl` harness; deterministic categories scored by
-  AST/exec evaluation, multi-turn and memory by the official LLM judge.
+- Generation through the official `bfcl` harness; every category scores deterministically
+  (AST/exec for single-turn, state re-execution for multi-turn, exact-answer checking for
+  memory) — no LLM judge involved, so all numbers are exactly reproducible.
 - NRP runs respect the [fair-use policy](https://nrp.ai/documentation/userdocs/ai/llm-managed/fair-use/):
   conservative per-model concurrency and overnight scheduling.
 - Comparison against the official leaderboard snapshot (2026-04-12, commit `f7cf735`):
