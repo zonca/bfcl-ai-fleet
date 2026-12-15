@@ -1,10 +1,10 @@
 kind,model,core_overall,non_live,live,irrelevance,multi_turn,memory,full_overall,published_overall,api_calls,latency_mean_s,latency_p95_s
-fleet,nrp-deepseek-v4-flash-FC,N/A,83.48%,75.94%,74.60%,52.75%,N/A,N/A,N/A,14893,7.93,16.68
-fleet,nrp-glm-5-FC,N/A,88.19%,N/A,70.00%,N/A,N/A,N/A,N/A,3864,12.28,43.09
+fleet,nrp-deepseek-v4-flash-FC,N/A,83.48%,75.94%,74.60%,52.75%,N/A,N/A,N/A,17007,8.55,20.71
+fleet,nrp-glm-5-FC,N/A,88.19%,80.16%,70.97%,N/A,N/A,N/A,N/A,5047,10.39,34.93
 fleet,nrp-qwen3-FC,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,,,
-fleet,nrp-qwen3-small-FC,N/A,86.40%,79.79%,77.65%,62.25%,N/A,N/A,N/A,17791,5.07,14.55
-fleet,nrp-qwen4-35b-a3b-FC,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,,,
-fleet,macmini-qwen4-35b-a3b-nvfp4-FC,N/A,85.17%,77.35%,74.13%,N/A,N/A,N/A,N/A,12582,7.94,15.57
+fleet,nrp-qwen3-small-FC,74.97%,86.40%,79.79%,77.65%,62.25%,79.78%,74.97%,N/A,17970,5.14,15.01
+fleet,nrp-qwen4-35b-a3b-FC,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,177,20.01,43.82
+fleet,macmini-qwen4-35b-a3b-nvfp4-FC,N/A,85.17%,77.35%,74.13%,N/A,N/A,N/A,N/A,13424,7.85,15.43
 fleet,macmini-qwen4-35b-a3b-nvfp4-nothink-FC,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,32,8.12,19.44
 official,Claude-Opus-4-5-20251101 (FC),75.33%,88.58%,79.79%,84.71%,68.38%,73.76%,77.47%,77.47%,,,
 official,Claude-Sonnet-4-5-20250929 (FC),70.03%,88.65%,81.13%,86.61%,61.37%,64.95%,73.24%,73.24%,,,
