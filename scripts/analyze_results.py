@@ -111,10 +111,15 @@ def mean(values):
 
 
 def weighted(pairs):
-    """pairs: list of (accuracy, count); None accuracies count as 0, as the harness does."""
-    total = sum(c for _, c in pairs)
-    if total == 0:
+    """pairs: list of (accuracy, count).
+
+    Within a completed family, None accuracies count as 0, as the harness
+    does. If no accuracy is present at all (family not run yet), return
+    None so partial runs show N/A instead of a fake 0%.
+    """
+    if all(a is None for a, _ in pairs):
         return None
+    total = sum(c for _, c in pairs)
     return sum((a or 0.0) * c for a, c in pairs) / total
 
 

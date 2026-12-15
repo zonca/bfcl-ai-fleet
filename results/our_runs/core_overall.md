@@ -5,13 +5,13 @@ Core overall = 10% non-live + 10% live + 10% irrelevance + 30% multi-turn + 40% 
 ## Fleet
 | Run | Core overall | Non-live | Live | Irrelevance | Multi-turn | Memory | API calls | Latency mean |
 |---|---|---|---|---|---|---|---|---|
-| `nrp-deepseek-v4-flash-FC` | N/A | 83.48% | 0.00% | 75.00% | N/A | N/A | 1772 | 13.0s |
-| `nrp-glm-5-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | 1338 | 19.1s |
-| `nrp-qwen3-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | - | - |
-| `nrp-qwen3-small-FC` | N/A | 86.40% | 79.79% | 77.65% | N/A | N/A | 5878 | 3.0s |
-| `nrp-qwen4-35b-a3b-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | - | - |
-| `macmini-qwen4-35b-a3b-nvfp4-FC` | N/A | 85.17% | 77.35% | 74.13% | N/A | N/A | 9861 | 8.0s |
-| `macmini-qwen4-35b-a3b-nvfp4-nothink-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | 32 | 8.1s |
+| `nrp-deepseek-v4-flash-FC` | N/A | 83.48% | N/A | 75.00% | N/A | N/A | 1785 | 13.0s |
+| `nrp-glm-5-FC` | N/A | N/A | N/A | N/A | N/A | N/A | 1340 | 19.1s |
+| `nrp-qwen3-FC` | N/A | N/A | N/A | N/A | N/A | N/A | - | - |
+| `nrp-qwen3-small-FC` | N/A | 86.40% | 79.79% | 77.65% | N/A | N/A | 6073 | 2.9s |
+| `nrp-qwen4-35b-a3b-FC` | N/A | N/A | N/A | N/A | N/A | N/A | - | - |
+| `macmini-qwen4-35b-a3b-nvfp4-FC` | N/A | 85.17% | 77.35% | 74.13% | N/A | N/A | 9885 | 8.0s |
+| `macmini-qwen4-35b-a3b-nvfp4-nothink-FC` | N/A | N/A | N/A | N/A | N/A | N/A | 32 | 8.1s |
 
 ## Official snapshot (2026-04-12) — same-family and standard candles
 | Model | Core overall | Published overall | Recomputed full overall | Multi-turn | Memory |
