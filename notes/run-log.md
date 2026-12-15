@@ -103,3 +103,41 @@ finding, not worked around.
   following `notes/overnight_babysit.md` (status -> evaluate/analyze ->
   commit results -> update draft post -> short report), expiring 07:30 PT.
 
+
+## 2026-12-15 06:00 — Mac mini multi-turn execution bug (colon in instance name), fixed and regenerating
+
+- Symptom: macmini thinking-ON multi_turn evaluated at 3.38% (miss_func
+  2.5%). Every single tool execution in every entry failed with
+  `Error during execution: invalid decimal literal (<string>, line 1)`,
+  while the model's calls decoded correctly (`ls()`,
+  `cd(folder='document')`, ...) and single-turn families scored normally.
+- Root cause: the Ollama model name is `qwen4:35b-a3b-nvfp4`. The harness
+  builds the execution instance name from
+  `model_name.replace("/", "_").replace("-", "_").replace(".", "_")`
+  (base_handler) plus `re.sub(r'[-./]', '_', ...)` (multi_turn_utils) —
+  neither replaces `:`. The eval'd call becomes
+  `qwen4:35b_a3b_nvfp4_..._instance.ls()`, which Python parses as the
+  variable annotation `qwen4:` followed by `35b_...` → SyntaxError
+  "invalid decimal literal". Reproduced standalone in one line of eval.
+  NRP model names contain no colon, so only the Mac mini runs were hit;
+  the eval-side ground-truth execution uses the registry name (colon-free)
+  which is why GT state was built correctly and the score was 3% instead
+  of an eval crash.
+- Fix (harness working tree, one local commit on top of pinned f7cf735):
+  add `:` to both sanitizations. Verified end-to-end by executing real
+  GorillaFileSystem calls through `execute_multi_turn_func_call` with the
+  macmini name — clean results.
+- Impact: all execution-dependent results for the Mac mini were invalid:
+  thinking-ON multi_turn (798 entries, ~10.4 h) and the in-flight memory
+  prereqs; plus 2 stale smoke-test multi_turn entries of thinking-OFF.
+  Single-turn families (AST-checked, no execution) are unaffected and
+  remain valid: ON non-live 85.17% / live 77.35%.
+- Action: stopped bfcl-macmini, deleted the affected result and score
+  files (thinking-ON multi_turn + agentic/memory, thinking-OFF
+  multi_turn), relaunched as bfcl-macmini2 (log
+  `macmini_run3_20261215.log`). It regenerates thinking-ON multi_turn
+  (~10 h at the Mac mini's pace) then memory, then thinking-OFF. The
+  3.38% was never quoted in the post or committed as a result.
+- Lesson: when adding a model whose serving name contains `:` (Ollama
+  convention), smoke-test a multi-turn entry that actually executes a
+  call, not just AST-scored single-turn categories.
