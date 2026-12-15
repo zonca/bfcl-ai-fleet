@@ -5,12 +5,12 @@ Core overall = 10% non-live + 10% live + 10% irrelevance + 30% multi-turn + 40% 
 ## Fleet
 | Run | Core overall | Non-live | Live | Irrelevance | Multi-turn | Memory | API calls | Latency mean |
 |---|---|---|---|---|---|---|---|---|
-| `nrp-deepseek-v4-flash-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | 133 | 27.4s |
-| `nrp-glm-5-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | 601 | 34.1s |
+| `nrp-deepseek-v4-flash-FC` | N/A | 83.48% | 0.00% | 75.00% | N/A | N/A | 1772 | 13.0s |
+| `nrp-glm-5-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | 1338 | 19.1s |
 | `nrp-qwen3-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | - | - |
-| `nrp-qwen3-small-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | 745 | 3.7s |
+| `nrp-qwen3-small-FC` | N/A | 86.40% | 79.79% | 77.65% | N/A | N/A | 5878 | 3.0s |
 | `nrp-qwen4-35b-a3b-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | - | - |
-| `macmini-qwen4-35b-a3b-nvfp4-FC` | N/A | 85.17% | 77.35% | 74.13% | N/A | N/A | 9235 | 7.9s |
+| `macmini-qwen4-35b-a3b-nvfp4-FC` | N/A | 85.17% | 77.35% | 74.13% | N/A | N/A | 9861 | 8.0s |
 | `macmini-qwen4-35b-a3b-nvfp4-nothink-FC` | N/A | N/A | 0.00% | N/A | N/A | N/A | 32 | 8.1s |
 
 ## Official snapshot (2026-04-12) — same-family and standard candles
@@ -37,10 +37,10 @@ Core overall = 10% non-live + 10% live + 10% irrelevance + 30% multi-turn + 40% 
 
 ## Missing categories for fleet models (run still in progress)
 
-- `nrp-deepseek-v4-flash-FC`: irrelevance, live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param, multiple, parallel, parallel_multiple, simple_java, simple_javascript, simple_python
+- `nrp-deepseek-v4-flash-FC`: live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param
 - `nrp-glm-5-FC`: irrelevance, live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param, multiple, parallel, parallel_multiple, simple_java, simple_javascript, simple_python
 - `nrp-qwen3-FC`: irrelevance, live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param, multiple, parallel, parallel_multiple, simple_java, simple_javascript, simple_python
-- `nrp-qwen3-small-FC`: irrelevance, live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param, multiple, parallel, parallel_multiple, simple_java, simple_javascript, simple_python
+- `nrp-qwen3-small-FC`: memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param
 - `nrp-qwen4-35b-a3b-FC`: irrelevance, live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param, multiple, parallel, parallel_multiple, simple_java, simple_javascript, simple_python
 - `macmini-qwen4-35b-a3b-nvfp4-FC`: memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param
 - `macmini-qwen4-35b-a3b-nvfp4-nothink-FC`: irrelevance, live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param, multiple, parallel, parallel_multiple, simple_java, simple_javascript, simple_python
