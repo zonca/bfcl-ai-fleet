@@ -1,0 +1,21 @@
+kind,model,core_overall,non_live,live,irrelevance,multi_turn,memory,full_overall,published_overall,api_calls,latency_mean_s,latency_p95_s
+fleet,nrp-deepseek-v4-flash-FC,N/A,N/A,0.00%,N/A,N/A,N/A,N/A,N/A,133,27.39,81.29
+fleet,nrp-glm-5-FC,N/A,N/A,0.00%,N/A,N/A,N/A,N/A,N/A,601,34.09,118.34
+fleet,nrp-qwen3-FC,N/A,N/A,0.00%,N/A,N/A,N/A,N/A,N/A,,,
+fleet,nrp-qwen3-small-FC,N/A,N/A,0.00%,N/A,N/A,N/A,N/A,N/A,745,3.70,8.70
+fleet,nrp-qwen4-35b-a3b-FC,N/A,N/A,0.00%,N/A,N/A,N/A,N/A,N/A,,,
+fleet,macmini-qwen4-35b-a3b-nvfp4-FC,N/A,85.17%,77.35%,74.13%,N/A,N/A,N/A,N/A,9235,7.89,14.81
+fleet,macmini-qwen4-35b-a3b-nvfp4-nothink-FC,N/A,N/A,0.00%,N/A,N/A,N/A,N/A,N/A,32,8.12,19.44
+official,Claude-Opus-4-5-20251101 (FC),75.33%,88.58%,79.79%,84.71%,68.38%,73.76%,77.47%,77.47%,,,
+official,Claude-Sonnet-4-5-20250929 (FC),70.03%,88.65%,81.13%,86.61%,61.37%,64.95%,73.24%,73.24%,,,
+official,Claude-Haiku-4-5-20251001 (FC),62.88%,86.50%,78.68%,85.11%,53.62%,54.41%,68.70%,68.70%,,,
+official,Gemini-3-Pro-Preview (FC),65.41%,85.75%,81.72%,77.84%,63.12%,54.84%,68.14%,68.14%,,,
+official,Gemini-2.5-Flash (FC),52.69%,84.96%,74.39%,93.67%,36.25%,41.29%,56.23%,56.24%,,,
+official,Gemini-2.5-Flash-Lite (FC),36.80%,86.60%,65.81%,92.50%,13.50%,20.64%,36.87%,36.87%,,,
+official,GPT-5.2-2025-12-11 (FC),49.93%,81.85%,70.39%,79.42%,28.12%,45.81%,55.87%,55.87%,,,
+official,GPT-5-mini-2025-08-07 (FC),47.92%,69.85%,58.62%,91.00%,27.50%,44.30%,55.46%,55.46%,,,
+official,GPT-4.1-2025-04-14 (FC),45.14%,82.79%,69.95%,86.52%,38.88%,23.87%,53.96%,53.96%,,,
+official,GLM-4.6 (FC thinking),68.02%,87.56%,80.90%,84.96%,68.00%,55.70%,72.38%,72.38%,,,
+official,DeepSeek-V3.2-Exp (FC),51.06%,34.85%,53.66%,93.18%,37.38%,54.19%,54.12%,54.12%,,,
+official,Qwen3-235B-A22B-Instruct-2507 (FC),41.97%,37.40%,68.91%,81.73%,45.38%,23.87%,47.99%,47.99%,,,
+official,Qwen3-30B-A3B-Instruct-2507 (FC),40.42%,85.77%,77.94%,79.91%,30.00%,17.63%,41.39%,41.39%,,,

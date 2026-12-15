@@ -73,3 +73,33 @@ finding, not worked around.
 - Official snapshot CSVs (overall + the 4 per-family files) pinned in
   `results/official_snapshot_2026-04-12/`.
 
+## 2026-12-14 (night) — NRP plan restructured into parallel lanes
+
+- 2.5 h into the 21:00 sequential run, glm-5 was at 19/5010 entries with a
+  661-hour ETA. Diagnosis from the result files: with all four families in
+  one `bfcl generate` the harness runs the memory family first, and glm-5's
+  memory-prereq entries cost ~19 API calls each at ~35 s/call (mean; long
+  prerequisite conversations, thinking at max effort) — ~11 min/entry at
+  its documented 2-request concurrency cap. Latency-bound, zero transport
+  errors: no retry storm, just slow calls at the only concurrency NRP
+  allows for glm-5 (fair-use table, 2026-12-10: glm-5 2, qwen3-small 8,
+  qwen3/deepseek-v4-flash 16, 48k output tokens/min per model).
+- Consequence: one-model-at-a-time could not deliver even two models by
+  morning. Replaced `run_nrp_overnight.sh` mid-run with
+  `run_nrp_night2.sh`: three parallel lanes (glm-5 @2;
+  deepseek-v4-flash @12 then qwen3 @8; qwen3-small @8 then qwen4-35b-a3b @4,
+  unlisted cap so conservative), one family per generate command in the
+  order non_live -> live -> multi_turn -> memory with an evaluate after
+  each, so complete families and scores land incrementally.
+- Cross-lane hazards handled: retry passes serialize on
+  `flock ~/bfcl/logs/retry.lock` because `find_failed_ids.py` writes the
+  shared `test_case_ids_to_generate.json` at the harness root; the
+  all-MiniLM-L6-v2 encoder for memory_vector scoring was pre-downloaded
+  before any memory evaluate can race on the HF cache.
+- Expected overnight: deepseek-v4-flash and qwen3-small complete; glm-5
+  single-turn families complete with multi_turn grinding on (its full run
+  is a ~2-day affair at cap 2); macmini thinking-ON through multi_turn.
+- Wake-up automation: this session gets a timed prompt every 45 min
+  following `notes/overnight_babysit.md` (status -> evaluate/analyze ->
+  commit results -> update draft post -> short report), expiring 07:30 PT.
+
