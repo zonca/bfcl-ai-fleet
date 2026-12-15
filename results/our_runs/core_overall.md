@@ -5,12 +5,12 @@ Core overall = 10% non-live + 10% live + 10% irrelevance + 30% multi-turn + 40% 
 ## Fleet
 | Run | Core overall | Non-live | Live | Irrelevance | Multi-turn | Memory | API calls | Latency mean |
 |---|---|---|---|---|---|---|---|---|
-| `nrp-deepseek-v4-flash-FC` | N/A | 83.48% | 75.94% | 74.60% | N/A | N/A | 10908 | 8.5s |
-| `nrp-glm-5-FC` | N/A | 88.19% | N/A | 70.00% | N/A | N/A | 2941 | 14.0s |
+| `nrp-deepseek-v4-flash-FC` | N/A | 83.48% | 75.94% | 74.60% | 52.75% | N/A | 14893 | 7.9s |
+| `nrp-glm-5-FC` | N/A | 88.19% | N/A | 70.00% | N/A | N/A | 3864 | 12.3s |
 | `nrp-qwen3-FC` | N/A | N/A | N/A | N/A | N/A | N/A | - | - |
-| `nrp-qwen3-small-FC` | N/A | 86.40% | 79.79% | 77.65% | 62.25% | N/A | 16262 | 4.8s |
+| `nrp-qwen3-small-FC` | N/A | 86.40% | 79.79% | 77.65% | 62.25% | N/A | 17791 | 5.1s |
 | `nrp-qwen4-35b-a3b-FC` | N/A | N/A | N/A | N/A | N/A | N/A | - | - |
-| `macmini-qwen4-35b-a3b-nvfp4-FC` | N/A | 85.17% | 77.35% | 74.13% | N/A | N/A | 11678 | 8.1s |
+| `macmini-qwen4-35b-a3b-nvfp4-FC` | N/A | 85.17% | 77.35% | 74.13% | N/A | N/A | 12582 | 7.9s |
 | `macmini-qwen4-35b-a3b-nvfp4-nothink-FC` | N/A | N/A | N/A | N/A | N/A | N/A | 32 | 8.1s |
 
 ## Official snapshot (2026-04-12) — same-family and standard candles
@@ -37,7 +37,7 @@ Core overall = 10% non-live + 10% live + 10% irrelevance + 30% multi-turn + 40% 
 
 ## Missing categories for fleet models (run still in progress)
 
-- `nrp-deepseek-v4-flash-FC`: memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param
+- `nrp-deepseek-v4-flash-FC`: memory_kv, memory_rec_sum, memory_vector
 - `nrp-glm-5-FC`: live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param
 - `nrp-qwen3-FC`: irrelevance, live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param, multiple, parallel, parallel_multiple, simple_java, simple_javascript, simple_python
 - `nrp-qwen3-small-FC`: memory_kv, memory_rec_sum, memory_vector
