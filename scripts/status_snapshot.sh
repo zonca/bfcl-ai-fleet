@@ -5,7 +5,7 @@
 set -u
 export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
 echo "== $(date '+%Y-%m-%d %H:%M:%S %Z')"
-for u in bfcl-macmini bfcl-nrp-night2; do
+for u in bfcl-macmini2 bfcl-nrp-night2; do
   printf "%-18s %s\n" "$u:" "$(systemctl --user is-active "$u" 2>/dev/null || echo unknown)"
 done
 H="$HOME/bfcl/gorilla/berkeley-function-call-leaderboard"
