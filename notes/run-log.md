@@ -141,3 +141,25 @@ finding, not worked around.
 - Lesson: when adding a model whose serving name contains `:` (Ollama
   convention), smoke-test a multi-turn entry that actually executes a
   call, not just AST-scored single-turn categories.
+
+## 2026-12-15 07:00 — Daytime NRP pause (fair-use courtesy), evening resume
+
+- Andrea's call: keep the NRP footprint off the shared gateway during the
+  working day — pause the NRP lanes at 09:00 PT, resume 19:00 PT tonight.
+  The Mac mini (own hardware) runs uninterrupted.
+- Implementation (no agent dependency): two one-shot systemd user timers,
+  `bfcl-nrp-pause.timer` (09:00) and `bfcl-nrp-resume.timer` (19:00),
+  driving `scripts/pause_nrp_daytime.sh` and
+  `scripts/resume_nrp_evening.sh`. The resume relaunches the runner as
+  transient unit `bfcl-nrp-night3` (log `nrp_night3_20261215.log`) and
+  self-disables both timers on success. Both scripts are idempotent: the
+  runner is resumable (`bfcl generate` skips entries with results), the
+  pause stops any active NRP runner unit, the resume stops any previous
+  runner before launching, so a re-run never double-launches.
+- Safety net: two one-shot agent wake-ups (09:10 and 19:15 PT) verify the
+  timers fired and fix it if not, per the same instruction.
+- Expected effect: NRP idle 09:00-19:00; tonight lane C (qwen4-35b
+  multi_turn tail + memory) finishes ~21:00, lanes A/B (glm-5, qwen3 plus
+  deepseek's retry tail) run overnight and complete early tomorrow
+  morning. Lane logs keep appending to the same nrp_lane[ABC]_*.log files,
+  so the evaluate-marker analysis pipeline is unaffected.
