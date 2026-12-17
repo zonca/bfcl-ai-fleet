@@ -5,13 +5,13 @@ Core overall = 10% non-live + 10% live + 10% irrelevance + 30% multi-turn + 40% 
 ## Fleet
 | Run | Core overall | Non-live | Live | Irrelevance | Multi-turn | Memory | API calls | Latency mean |
 |---|---|---|---|---|---|---|---|---|
-| `nrp-deepseek-v4-flash-FC` | 70.97% | 83.48% | 75.94% | 74.60% | 52.75% | 79.35% | 17814 | 8.8s |
-| `nrp-glm-5-FC` | N/A | 88.19% | 80.16% | 70.97% | N/A | N/A | 8938 | 9.6s |
-| `nrp-qwen3-FC` | N/A | 85.44% | N/A | 77.08% | N/A | N/A | 2073 | 18.2s |
+| `nrp-deepseek-v4-flash-FC` | 70.97% | 83.48% | 75.94% | 74.60% | 52.75% | 79.35% | 17856 | 8.9s |
+| `nrp-glm-5-FC` | 76.63% | 88.19% | 80.16% | 70.97% | 61.25% | 85.81% | 17757 | 11.6s |
+| `nrp-qwen3-FC` | 69.25% | 85.44% | 75.35% | 74.91% | 49.62% | 76.99% | 18123 | 19.2s |
 | `nrp-qwen3-small-FC` | 74.97% | 86.40% | 79.79% | 77.65% | 62.25% | 79.78% | 17970 | 5.1s |
-| `nrp-qwen4-35b-a3b-FC` | N/A | 84.44% | 77.05% | 75.96% | N/A | N/A | 8360 | 8.0s |
-| `macmini-qwen4-35b-a3b-nvfp4-FC` | N/A | 85.17% | 77.35% | 74.13% | N/A | N/A | 12066 | 10.7s |
-| `macmini-qwen4-35b-a3b-nvfp4-nothink-FC` | N/A | N/A | N/A | N/A | N/A | N/A | 5 | 7.8s |
+| `nrp-qwen4-35b-a3b-FC` | 69.79% | 84.44% | 77.05% | 75.96% | 55.12% | 73.76% | 17268 | 11.3s |
+| `macmini-qwen4-35b-a3b-nvfp4-FC` | 68.89% | 85.17% | 77.35% | 74.13% | 59.00% | 68.82% | 17614 | 20.5s |
+| `macmini-qwen4-35b-a3b-nvfp4-nothink-FC` | N/A | 74.58% | 73.43% | 74.34% | N/A | N/A | 4762 | 8.8s |
 
 ## Official snapshot (2026-04-12) — same-family and standard candles
 | Model | Core overall | Published overall | Recomputed full overall | Multi-turn | Memory |
@@ -37,8 +37,4 @@ Core overall = 10% non-live + 10% live + 10% irrelevance + 30% multi-turn + 40% 
 
 ## Missing categories for fleet models (run still in progress)
 
-- `nrp-glm-5-FC`: memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param
-- `nrp-qwen3-FC`: live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param
-- `nrp-qwen4-35b-a3b-FC`: memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param
-- `macmini-qwen4-35b-a3b-nvfp4-FC`: memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param
-- `macmini-qwen4-35b-a3b-nvfp4-nothink-FC`: irrelevance, live_irrelevance, live_multiple, live_parallel, live_parallel_multiple, live_relevance, live_simple, memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param, multiple, parallel, parallel_multiple, simple_java, simple_javascript, simple_python
+- `macmini-qwen4-35b-a3b-nvfp4-nothink-FC`: memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param

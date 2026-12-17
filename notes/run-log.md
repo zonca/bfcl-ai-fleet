@@ -163,3 +163,23 @@ finding, not worked around.
   deepseek's retry tail) run overnight and complete early tomorrow
   morning. Lane logs keep appending to the same nrp_lane[ABC]_*.log files,
   so the evaluate-marker analysis pipeline is unaffected.
+
+## 2026-12-17 — All NRP runs complete; Mac mini thinking-on complete
+
+- Night-3 finished all three lanes by 2026-12-16 11:56 PT (glm-5 last,
+  its memory family closing at 11:56). The daytime-pause timers are
+  elapsed and inert; stopped and disabled both (unit files kept for the
+  record). Stopped/failed transient units reset from the unit list.
+- Mac mini thinking-ON completed its regenerated multi_turn (800 entries,
+  2026-12-15 21:16) and memory (155 x 3, 2026-12-17 04:29) with zero
+  execution errors — the colon fix holds across ~30 h of generation.
+  Thinking-OFF finished its single-turns and is in multi_turn (~17 h
+  left at ~90 s/entry), memory after.
+- deepseek-v4-flash keeps exactly 1 failed entry (multi_turn_miss_func)
+  after two retry passes — deterministic failure, scored as incorrect by
+  the harness; no further retries attempted.
+- Complete core overall ranking: glm-5 76.63% (beats Claude Opus 4.5's
+  75.33% on the same categories), qwen3-small 74.97%, deepseek-v4-flash
+  70.97%, qwen4-35b-a3b 69.79%, qwen3 69.25%, Mac mini thinking-ON
+  68.89%. glm-5's memory family (85.81%) is 12 points above the best
+  official candle.
