@@ -11,7 +11,7 @@ Core overall = 10% non-live + 10% live + 10% irrelevance + 30% multi-turn + 40% 
 | `nrp-qwen3-small-FC` | 74.97% | 86.40% | 79.79% | 77.65% | 62.25% | 79.78% | 17970 | 5.1s |
 | `nrp-qwen4-35b-a3b-FC` | 69.79% | 84.44% | 77.05% | 75.96% | 55.12% | 73.76% | 17268 | 11.3s |
 | `macmini-qwen4-35b-a3b-nvfp4-FC` | 68.89% | 85.17% | 77.35% | 74.13% | 59.00% | 68.82% | 17614 | 20.5s |
-| `macmini-qwen4-35b-a3b-nvfp4-nothink-FC` | N/A | 74.58% | 73.43% | 74.34% | N/A | N/A | 4762 | 8.8s |
+| `macmini-qwen4-35b-a3b-nvfp4-nothink-FC` | N/A | 74.58% | 73.43% | 74.34% | 45.62% | N/A | 13185 | 18.5s |
 
 ## Official snapshot (2026-04-12) — same-family and standard candles
 | Model | Core overall | Published overall | Recomputed full overall | Multi-turn | Memory |
@@ -37,4 +37,4 @@ Core overall = 10% non-live + 10% live + 10% irrelevance + 30% multi-turn + 40% 
 
 ## Missing categories for fleet models (run still in progress)
 
-- `macmini-qwen4-35b-a3b-nvfp4-nothink-FC`: memory_kv, memory_rec_sum, memory_vector, multi_turn_base, multi_turn_long_context, multi_turn_miss_func, multi_turn_miss_param
+- `macmini-qwen4-35b-a3b-nvfp4-nothink-FC`: memory_kv, memory_rec_sum, memory_vector
