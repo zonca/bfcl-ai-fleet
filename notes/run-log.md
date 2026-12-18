@@ -183,3 +183,21 @@ finding, not worked around.
   70.97%, qwen4-35b-a3b 69.79%, qwen3 69.25%, Mac mini thinking-ON
   68.89%. glm-5's memory family (85.81%) is 12 points above the best
   official candle.
+
+## 2026-12-18 — Mac mini thinking-OFF multi_turn complete
+
+- Thinking-OFF multi_turn finished and evaluated 2026-12-18 13:29 PT:
+  **45.62%** (vs 59.00% thinking ON) — thinking mode is worth 13.4
+  points on multi-turn, on top of 10.6 on non-live call accuracy.
+  Scores synced and committed; post updated (agentic table, thinking
+  comparison, latency table, takeaways).
+- Memory (the last family) in progress: ~226 s/entry, 15/576 done at
+  14:35 PT, ETA early Sunday Dec 20 (~01:45 PT plus retry/evaluate
+  pass). The earlier "late Dec 18" estimate came from multi-turn's
+  2 min/entry rate; memory entries each carry a long prerequisite
+  conversation (the thinking-ON run took 31 h for the same family).
+- Nothink full-run mean latency so far 18.5 s over 13,185 calls
+  (single-turns alone were 8.8 s; multi-turn entries pull it up).
+- Wrap-up scheduled as a one-shot task for Dec 20 08:00 PT in the
+  benchmark thread: analyze, commit, final post pass, summary to
+  Andrea.
