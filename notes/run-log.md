@@ -201,3 +201,18 @@ finding, not worked around.
 - Wrap-up scheduled as a one-shot task for Dec 20 08:00 PT in the
   benchmark thread: analyze, commit, final post pass, summary to
   Andrea.
+
+## 2026-12-20 — Benchmark complete: thinking-OFF memory family
+
+- Thinking-OFF memory finished and evaluated 2026-12-19 01:05 PT:
+  **60.86%** (vs 68.82% thinking ON). Final thinking-OFF core
+  overall: **60.27%** — 8.6 points below thinking ON's 68.89%.
+- Multi_turn re-evaluated 01:06 after the 2-entry retry pass: score
+  unchanged at 45.62% (both retries deterministic failures, scored
+  incorrect — same pattern as deepseek-v4-flash's single one).
+- Unit bfcl-macmini2 exited success. Full nothink run: 16,508 API
+  calls, mean latency 19.4 s. Scores re-synced (agentic/ included).
+- All seven runs complete. Final fleet ranking (core overall): glm-5
+  76.63%, qwen3-small 74.97%, deepseek-v4-flash 70.97%, qwen4-35b-a3b
+  69.79%, qwen3 69.25%, Mac mini thinking-ON 68.89%, Mac mini
+  thinking-OFF 60.27%.
